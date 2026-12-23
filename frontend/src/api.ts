@@ -7,7 +7,12 @@ import type {
   Role,
 } from './types';
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
+const rawBase = import.meta.env.VITE_API_BASE_URL;
+const API_BASE = !rawBase
+  ? '/api'
+  : rawBase.startsWith('http') || rawBase.startsWith('/')
+    ? rawBase
+    : `https://${rawBase}/api`;
 
 async function request<T>(
   path: string,
